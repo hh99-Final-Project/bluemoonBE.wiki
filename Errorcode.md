@@ -21,7 +21,7 @@
  - 다양한 예외상황에도 대처할 수 있도록 하였습니다.
  - 예외를 한 곳에서 관리하기 위해서 CustomException 클래스를 생성하였습니다.
 
-
+```
     @Getter
     @AllArgsConstructor
     public enum ErrorCode {
@@ -36,30 +36,31 @@
     private final int httpStatus;
     private final String code;
     private final String message;
-
     }
+```
 
 3. 예외 규칙 코드 적용
  - CustomeException 클래스는 ErrorCode를 필드 변수로 갖도록 설정하였습니다.
 
-
+```
     @Getter
     @AllArgsConstructor
     public class CustomException extends RuntimeException{
         private final ErrorCode errorCode;
     }
-
+```
 
 
  - 사용방법은 아래와 같습니다.
 
-
+```
     throw new CustomException(ONLY_CAN_DELETE_POST_WRITER);
-
+```
 
  - 모든 Controller와 Service에서 발생하는 에러를 한곳에서 처리할 수 있도록
  - RestControllerAcvide Annotation을 이용하여 관리를 하고 있습니다.
 
+```
     @RestControllerAdvice
     public class ExceptionHandling{
 
@@ -68,11 +69,14 @@
             return ErrorResponse.toResponseEntity(e.getErrorCode());
         }
     }
-
+```
 
  - 예외가 발생했을 시 최종적으로 프론트에게는 3개의 변수를 전달하고 있습니다.
- - httpstatus code, custom error code, error message
+  httpstatus code, custom error code, error message
 
+
+
+```
     @Getter
     @Builder
     public class ErrorResponse {
@@ -82,15 +86,16 @@
 
     public static ResponseEntity<ErrorResponse> toResponseEntity(ErrorCode errorCode) {
         return ResponseEntity
-                .status(errorCode.getHttpStatus())
-                .body(ErrorResponse.builder()
-                        .status(errorCode.getHttpStatus())
-                        .code(errorCode.getCode())
-                        .message(errorCode.getMessage())
-                        .build()
-                );
+            .status(errorCode.getHttpStatus())
+            .body(ErrorResponse.builder()
+            .status(errorCode.getHttpStatus())
+            .code(errorCode.getCode())
+            .message(errorCode.getMessage())
+            .build()
+            );
         }
     }
+```
 
 
 예외 처리를 한 곳에서 관리하고, 에러 메세지를 체계화 하였습니다.
