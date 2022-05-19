@@ -50,7 +50,7 @@ private JwtAuthFilter jwtFilter() throws Exception{
     }
 </details>
 
-# 1️⃣ 향후 개선 방향
+# 4️⃣ 향후 개선 방향
 1. refresh 토큰을 만들어 보안을 더욱 강화하는 방법을 사용한다.
 
 2. 토큰을 DB에 저장하는 대신 redis에 저장해 서버의 부하를 줄이는 방법을 고려한다.
