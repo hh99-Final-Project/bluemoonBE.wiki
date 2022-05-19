@@ -41,7 +41,10 @@ private JwtAuthFilter jwtFilter() throws Exception{
 <summary>로그인 사용자 api</summary>
 
     @GetMapping("/api/myposts/{pageId}")
-    public List<PostMyPageResponseDto> getMyPost(@PathVariable Integer pageId, @AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public List<PostMyPageResponseDto> getMyPost(
+                   @PathVariable Integer pageId, 
+                   @AuthenticationPrincipal UserDetailsImpl userDetails
+                   ) {
         pageId -= 1;
         return postService.findOneMyPage(pageId, userDetails.getUser());
     }
