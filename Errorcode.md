@@ -21,7 +21,7 @@
  - 다양한 예외상황에도 대처할 수 있도록 하였습니다.
  - 예외를 한 곳에서 관리하기 위해서 CustomException 클래스를 생성하였습니다.
 
-```
+```java
     @Getter
     @AllArgsConstructor
     public enum ErrorCode {
@@ -42,7 +42,7 @@
 3. 예외 규칙 코드 적용
  - CustomeException 클래스는 ErrorCode를 필드 변수로 갖도록 설정하였습니다.
 
-```
+```java
     @Getter
     @AllArgsConstructor
     public class CustomException extends RuntimeException{
@@ -53,14 +53,14 @@
 
  - 사용방법은 아래와 같습니다.
 
-```
+```java
     throw new CustomException(ONLY_CAN_DELETE_POST_WRITER);
 ```
 
  - 모든 Controller와 Service에서 발생하는 에러를 한곳에서 처리할 수 있도록
  - RestControllerAcvide Annotation을 이용하여 관리를 하고 있습니다.
 
-```
+```java
     @RestControllerAdvice
     public class ExceptionHandling{
 
@@ -76,7 +76,7 @@
 
 
 
-```
+```java
     @Getter
     @Builder
     public class ErrorResponse {
