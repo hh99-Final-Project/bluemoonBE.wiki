@@ -12,7 +12,7 @@
 2. 토큰이 탈취당할 경우 서버측에서는 알 수 있는 방법이 없다. 유효한 토큰만 같이 보내면 무조건 api 호출을 해줘야한다.
 
 3. 토큰을 통해 로그인한 유저를 판별하기 때문에 비 로그인 사용자를 위한 api를 만들려면 별로의 처리 과정이 필요하다. 예를 들어 토큰이 없는 경우에는 시큐리티의 검증과정 자체를 패스해야 하기 때문에 **JwtAuthFilter**에서 **skipPath**에 해당 api를 등록해야 한다.
-```
+```java
 private JwtAuthFilter jwtFilter() throws Exception{
    skipPathList.add("GET,/api/test");
 }
