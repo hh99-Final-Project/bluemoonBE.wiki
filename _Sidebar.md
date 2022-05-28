@@ -1,5 +1,8 @@
 <h1>🚀 Category1</h1>
 <h1>
+    <details>
+
+    </details>
     <ul>
         <li><a href="https://github.com/hh99-Final-Project/bluemoonBE/wiki/API">api</a></li>
         <li></li>   
