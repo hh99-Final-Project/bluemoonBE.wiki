@@ -12,6 +12,6 @@
 > * access token을 재발급 할 시  refresh token을 RequestBody가 아닌 RequestHeader로 받기 
 > * 보안을 위해 access token의 유효기간은 30분으로 줄이고,  refresh token에는 유저의 Id(PK)값 만 저장
 # 의견 결정
-> #### 1. 로그인 시  refresh token과 access token을 같이 헤더에 담아 보낸 뒤 후  refresh token은 DB(redis)에 저장. 
-> #### 2. access token이 만료되었을 시 클라이언트에서 헤더에  refresh token을 보내면 DB에 저장된 토큰과 비교 후 access token을 재발급. 
-> #### 3.  refresh token이 만료되면 재 로그인.
+> 1. 로그인 시  refresh token과 access token을 같이 헤더에 담아 보낸 뒤 후  refresh token은 DB(redis)에 저장. 
+> 2. access token이 만료되었을 시 클라이언트에서 헤더에  refresh token을 보내면 DB에 저장된 토큰과 비교 후 access token을 재발급. 
+> 3.  refresh token이 만료되면 재 로그인.
