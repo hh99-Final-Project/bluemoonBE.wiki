@@ -1,1 +1,1 @@
-Bluemoon diary
+# 🌙 Bluemoon diary 📖
