@@ -2,7 +2,7 @@
 <h1>
     <details>
         <summary>
-                            
+                         <div class="p-2 mt-n1 mb-n1 ml-n1 btn btn-octicon js-wiki-sidebar-toc-toggle-chevron-button></div>
         </summary>
         <ul>
             <li>
