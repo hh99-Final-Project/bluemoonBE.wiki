@@ -17,7 +17,7 @@ throw new IllegalArgumentException("만료된 토큰입니다.");
 ```
 ObjectMapper mapper = new ObjectMapper();
 response.setContentType("application/json");
-response.setCharacterEncoding("utf-8"); // HelloData 객체
+response.setCharacterEncoding("utf-8"); 
 Exception exception = new Exception();
 exception.setHttpStatus(HttpStatus.BAD_REQUEST);
 exception.setErrorMessage(errorMessage);
