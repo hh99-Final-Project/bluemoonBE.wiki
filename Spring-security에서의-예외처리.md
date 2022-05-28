@@ -12,6 +12,18 @@
 
 2안 ) reponsebody에 에러 정보를 담아 프론트에게 반환.
 
+```
+ObjectMapper mapper = new ObjectMapper();
+        response.setContentType("application/json");
+        response.setCharacterEncoding("utf-8"); // HelloData 객체
+        Exception exception = new Exception();
+        exception.setHttpStatus(HttpStatus.BAD_REQUEST);
+        exception.setErrorMessage(errorMessage);
+        String result = mapper.writeValueAsString(exception);
+        response.getWriter().print(result);
+```
+
+
 ## 4. 의견 조율
 
 front 구성원에서 토큰이 만료되었다는 정보를 확인할 수 있는 Response 값이 필요함
