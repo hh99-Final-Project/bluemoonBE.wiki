@@ -25,11 +25,8 @@ String result = mapper.writeValueAsString(exception);
 response.getWriter().print(result);
 ```
 
-## 4. 의견 조율
-
+## 4. 의견 결정
 front 구성원에서 토큰이 만료되었다는 정보를 확인할 수 있는 Response 값이 필요함
-
-## 5. 의견 결정
-
-에러처리는 일관되게 처리하기 위해 @RestControllerAdvice와 동일한 형태의 값을 ResponseBody에 저장한 후 프론트에게 전달하기로 결정함
+1안은 서버에서만 예외로 처리되며 front에서는 500에러만 확인되기 때문에 어떠한 에러가 발생했는지 확인이 불가능함.
+추가적으로 에러처리는 일관되게 처리하기 위해서라도 @RestControllerAdvice의 결과값과 동일한 형태의 값을 ResponseBody에 저장한 후 프론트에게 전달하기로 결정함
 
